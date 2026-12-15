@@ -1,10 +1,11 @@
 # 24-cell 노름을 준 ℝ⁴의 채색수는 16
 
-작성일 2026-12-15 (KST). 상태: **계산 보조 증명, 인증서는 따로 짠 검사기로 확인함. 수학자 검토는 받지 않음.**
+작성일 2026-12-15 (KST). 상태: **계산 보조 증명. Lean 4로 형식화함(`lean/`, `native_decide` 한 곳 사용). 수학자 검토는 받지 않음.**
 계산과 문서 작성에 AI Assistant를 사용함.
 
 English: the chromatic number of ℝ⁴ with the 24-cell norm (unit ball = Voronoi cell of D₄) is exactly 16.
-Computer-assisted, not peer reviewed. The full proof is in `note-en.md`.
+Computer-assisted, not peer reviewed. The full proof is in `note-en.md`; a Lean 4 formalization is in `lean/`
+(`theorem R4_chromaticNumber : R4.chromaticNumber = 16`).
 
 ## 주장
 
@@ -31,6 +32,23 @@ B를 정 24포체(격자 D₄의 Voronoi 다면체)라 하고, B가 단위공인
 
 내가 찾은 범위에서 이 노름의 채색수에 대한 가장 최근 서술은 2023년 논문(Hubert–Metzlaff–Moustrou–Riener)의 "15 이상"이다.
 더 새로운 결과를 놓쳤을 가능성은 있다.
+
+## Lean 4 형식화
+
+`lean/`에 Lean 4 + Mathlib 프로젝트가 있다. 주정리:
+
+```lean
+theorem R4_chromaticNumber : R4.chromaticNumber = 16
+```
+
+`R4`는 ℝ⁴ (`Fin 4 → ℝ`)에서 `norm24 (x - y) = 1`인 두 점을 잇는 그래프이고, `norm24 x`는 i < j에 대한 |x_i| + |x_j|의
+최댓값을 4로 나눈 것이다. 아래쪽(15색 불가능)과 위쪽(16색 칠하기) 모두 형식화했다.
+
+- 빌드: `cd lean && lake exe cache get && lake build` (Mathlib 캐시를 받은 뒤 약 2분 30초).
+- 공리: `propext`, `Classical.choice`, `Quot.sound`와 `native_decide` 하나. `native_decide`는 Lean 안에서 정의하고 건전성을
+  증명한 검사기를 96개 인증서에 실행하는 데만 쓴다.
+- 가측 채색수와 밀도 따름정리의 ℝ⁴ 판은 형식화하지 않았다. 격자 위의 밀도 경계는 `Avoid.density`로 들어 있다.
+- 자세한 설명과 파일 목록은 `lean/README.md`.
 
 ## 증명의 뼈대
 
@@ -87,6 +105,7 @@ python3 qsat.py 0 2 cadical153    # 대조: 반지름 2는 덮을 수 있음 (�
 | `verify_all.sh`, `verify_all.log` | 96개 전체 실행 스크립트와 그 기록 |
 | `colour16.py` | 16색 칠하기 확인 |
 | `mus_targets.py` | 최소 장애물 탐색(참고용) |
+| `lean/` | Lean 4 형식화 (소스, 인증서 96개, 인증서 생성기) |
 | `requirements.txt` | 필요한 Python 꾸러미 |
 | `SHA256SUMS.txt` | 파일 해시 |
 | `LICENSE` | 저작권 표시 |
@@ -95,6 +114,7 @@ python3 qsat.py 0 2 cadical153    # 대조: 반지름 2는 덮을 수 있음 (�
 
 - 검토받지 않았다. 위쪽 경계(16색)와 덩어리 구조는 2019년 논문의 것이고, 새로 더한 것은 (L3)와 "엄밀한 부등호면 채색수가 결정된다"는 관찰이다.
 - (L3)는 계산 결과다. 풀이기는 외부 것이지만, 인스턴스 생성기와 증명 검사기는 이 노트와 같은 손에서 나왔다.
+- Lean 형식화는 `native_decide`에 기댄다(컴파일된 코드의 실행 결과를 신뢰). 커널만으로 확인한 것은 아니다.
 - 같은 논법으로 Dₙ (n ≥ 5)은 안 된다. 그쪽은 클릭 경계 (3/4)·2ⁿ + n − 1이 2ⁿ − 1에 한참 못 미친다.
 
 ## 출처

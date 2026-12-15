@@ -3,3 +3,6 @@ __pycache__/
 rupcheck
 *.cnf
 *.drup
+lean/.lake/
+lean/certgen/rup2hints
+lean/certgen/out/

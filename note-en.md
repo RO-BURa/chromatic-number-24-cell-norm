@@ -136,7 +136,29 @@ V′ whose average density is the density of A (BBMP, Lemma 2: the density is at
   statements found for this norm. Something newer may have been missed.
 - The same argument cannot give Dₙ for n ≥ 5: there the clique bound (3/4)·2ⁿ + n − 1 is well below 2ⁿ − 1.
 
-## 7. References
+## 7. Formalization in Lean 4
+
+The directory `lean/` contains a Lean 4 (Mathlib) development proving
+
+    theorem R4_chromaticNumber : R4.chromaticNumber = 16
+
+where `R4 : SimpleGraph (Fin 4 → ℝ)` joins `x` and `y` when `norm24 (x - y) = 1` and `norm24 x` is the largest
+`|x_i| + |x_j|` (i < j) divided by 4. Both bounds are formalized: `R4_not_colorable_15` and `R4_colorable_16`.
+The measurable chromatic number and the density corollary in ℝ⁴ are not formalized; the density bound on the lattice is
+(`Avoid.density`).
+
+Differences from the proof above:
+
+- The counting of Proposition 2 is replaced by a discharging argument with local rules: every lattice point has budget
+  M = 720000, every point of an avoiding set receives at least 15M + 1, nobody pays more than M. This gives the density
+  1/(15 + 1/720000) (weaker than 1/(15 + 1/848), but strict, which is all the chromatic number needs).
+- (L3) is stated with the norm instead of graph distances, and proved by a checker defined in Lean, whose soundness is a
+  theorem, run on 96 certificates (one per tetrahedron through 0). The certificates were produced from solver proofs by
+  an untrusted converter and are re-checked inside Lean.
+- Trust: the run of the checker uses `native_decide`, i.e. compiled evaluation; `#print axioms` shows the three
+  standard axioms plus that one. All other finite checks go through the kernel.
+
+## 8. References
 
 - C. Bachoc, T. Bellitto, P. Moustrou, A. Pêcher, On the density of sets avoiding parallelohedron distance 1,
   Discrete Comput. Geom. 62 (2019) 497–524. https://arxiv.org/abs/1708.00291
