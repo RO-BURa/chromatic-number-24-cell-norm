@@ -121,7 +121,3 @@ python3 qsat.py 0 2 cadical153    # 대조: 반지름 2는 덮을 수 있음 (�
 
 - C. Bachoc, T. Bellitto, P. Moustrou, A. Pêcher, On the density of sets avoiding parallelohedron distance 1 — https://arxiv.org/abs/1708.00291
 - E. Hubert, T. Metzlaff, P. Moustrou, C. Riener, Optimization of trigonometric polynomials with crystallographic symmetry and spectral bounds for set avoiding graphs — https://arxiv.org/abs/2303.09487
-
-## 라이선스
-
-Copyright (c) 2026 RO-BURa. All rights reserved. (`LICENSE`)
